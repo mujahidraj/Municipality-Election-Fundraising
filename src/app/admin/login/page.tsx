@@ -46,7 +46,17 @@ function LoginForm() {
   return (
     <form onSubmit={onSubmit} className="panel w-full max-w-sm p-4">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <h1 className="text-base font-bold text-slate-900">{t.admin.login}</h1>
+        <div className="flex items-center gap-2">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo.png"
+            alt=""
+            width={32}
+            height={32}
+            className="h-8 w-8 shrink-0 rounded-full border border-brand-800 object-cover"
+          />
+          <h1 className="text-base font-bold text-slate-900">{t.admin.login}</h1>
+        </div>
         <LanguageSwitcher />
       </div>
       <label className="label" htmlFor="email">

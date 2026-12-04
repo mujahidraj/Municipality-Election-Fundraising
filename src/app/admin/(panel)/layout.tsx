@@ -19,6 +19,14 @@ export default async function AdminPanelLayout({ children }: { children: React.R
       <header className="sticky top-0 z-30 border-b border-slate-800 bg-slate-900 text-white">
         <div className="mx-auto flex h-12 max-w-6xl items-center justify-between gap-2 px-3 sm:h-11">
           <div className="flex min-w-0 items-center gap-2">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo.png"
+              alt=""
+              width={28}
+              height={28}
+              className="h-7 w-7 shrink-0 rounded-full border border-emerald-400/60 object-cover"
+            />
             <span className="truncate text-sm font-bold">{t.admin.title}</span>
             <span className="hidden truncate text-xs text-slate-400 md:inline">· {email}</span>
           </div>

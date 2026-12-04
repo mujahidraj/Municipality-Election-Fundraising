@@ -20,7 +20,12 @@ export async function generateMetadata(): Promise<Metadata> {
     title: t.meta.title,
     description: t.meta.description,
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
-    openGraph: { title: t.meta.title, description: t.meta.description, type: "website" },
+    openGraph: {
+      title: t.meta.title,
+      description: t.meta.description,
+      type: "website",
+      images: [{ url: "/logo.png", width: 256, height: 256, alt: t.meta.title }],
+    },
   };
 }
 
