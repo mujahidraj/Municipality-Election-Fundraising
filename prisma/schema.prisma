@@ -1,0 +1,68 @@
+// Prisma schema for the transparent fundraising platform (Supabase PostgreSQL)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL") // transaction-mode pooler (pgbouncer)
+  directUrl = env("DIRECT_URL") // session-mode / direct connection for migrations
+}
+
+enum PaymentMethod {
+  BKASH
+  NAGAD
+  BANK
+  CASH
+}
+
+enum ContributionStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Contribution {
+  id            String             @id @default(cuid())
+  paymentMethod PaymentMethod
+  senderAccount String?
+  /// Stored trimmed + UPPERCASED so uniqueness is case-insensitive.
+  trxId         String?            @unique
+  trxIdLast4    String?
+  /// Whole Bangladeshi Taka (BDT)
+  amount        Int
+  donorName     String
+  donorEmail    String?
+  isAnonymous   Boolean            @default(false)
+  anonymousSeq  Int?               @unique
+  status        ContributionStatus @default(PENDING)
+  note          String?
+  createdAt     DateTime           @default(now())
+  verifiedAt    DateTime?
+  verifiedBy    String?
+
+  @@index([status])
+  @@index([trxIdLast4])
+  @@index([verifiedAt])
+}
+
+model CampaignSettings {
+  id                Int      @id @default(1)
+  candidateNameBn   String
+  candidateNameEn   String
+  designationBn     String
+  designationEn     String
+  municipalityBn    String
+  municipalityEn    String
+  candidatePhotoUrl String?
+  targetAmount      Int?
+  showTarget        Boolean  @default(false)
+  bkashNumber       String?
+  bkashType         String?
+  nagadNumber       String?
+  nagadType         String?
+  bankDetailsBn     String?
+  bankDetailsEn     String?
+  updatedAt         DateTime @updatedAt
+}
